@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Shared with health.html: the App Store link lives in ha-store.js. Empty = "Coming soon" and goes nowhere. -->
+<script src="ha-store.js"></script>
+<title>Join me on Health Atlas</title>
+<meta name="description" content="A friend invited you to Health Atlas. Open the invite in the app.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#021c24">
+<link rel="icon" type="image/png" href="img/icon-ha.png">
+<link rel="apple-touch-icon" href="img/icon-ha.png">
+<style>
+:root { color-scheme: dark light; --bg: #021c24; --bg-2: #052d39; --glow: #0a596a; --card: rgba(255,255,255,.08); --line: rgba(255,255,255,.16); --ink: #fff; --muted: rgba(255,255,255,.72); --accent: #b9f5ee; --btn: #fff; --btn-ink: #021c24; --mint: #6ff0e0; }
+@media (prefers-color-scheme: light) { :root { --bg: #effafa; --bg-2: #dff3f3; --glow: #b5e6e6; --card: #fff; --line: rgba(5,45,57,.14); --ink: #052d39; --muted: #3d6571; --accent: #0a596a; --btn: #0a596a; --btn-ink: #fff; --mint: #0b7a73; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: radial-gradient(120% 70% at 50% 0%, var(--glow), transparent 70%), linear-gradient(var(--bg-2), var(--bg)); background-color: var(--bg); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 520px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 28px) 16px calc(env(safe-area-inset-bottom, 0px) + 36px); display: grid; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.hero { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 28px 22px; display: grid; gap: 12px; text-align: center; }
+h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 0; overflow-wrap: anywhere; }
+.hero p { margin: 0; color: var(--muted); }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 14px 22px; border-radius: 999px; font-size: 18px; font-weight: 700; line-height: 1.2; font-family: inherit; text-decoration: none; }
+.btn.primary { background: var(--btn); color: var(--btn-ink); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn[aria-disabled="true"] { cursor: default; color: var(--muted); }
+.btn[aria-disabled="true"]::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.note { font-size: 14px; color: var(--muted); text-align: center; margin: 2px 0 0; }
+.note a { color: var(--muted); }
+.desk { display: none; text-align: center; color: var(--muted); font-size: 15px; margin: 0; }
+.is-desk .desk { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="img/icon-ha.png" width="36" height="36" alt="">Health Atlas</div>
+  <div class="hero">
+    <h1 id="t">You’re invited to Health Atlas</h1>
+    <p id="sub">Open the invite in the app to become friends and compare your blood tests.</p>
+  </div>
+  <a class="btn primary" id="open" href="#" hidden>Open in Health Atlas</a>
+  <p class="desk" id="desk">Open this link on your iPhone.</p>
+  <a class="btn ghost" id="get" data-store aria-disabled="true"><span data-store-t>Coming soon to the App Store</span></a>
+  <p class="note">Friends in Health Atlas are separate from vs Atlas. <a href="privacy.html">Privacy</a></p>
+</main>
+<script>
+// The part after "#" holds the invite code and the first name. Browsers never send it to the website, and this page
+// makes no network request at all: no fetch, no analytics, nothing external.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  if (!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) document.documentElement.className = 'is-desk';
+  // the same "Coming soon" logic as health.html, from the one constant in ha-store.js
+  if (typeof APP_STORE_URL === 'string' && /^https:\/\//.test(APP_STORE_URL)) {
+    var g = $('get'); g.href = APP_STORE_URL; g.removeAttribute('aria-disabled'); g.querySelector('[data-store-t]').textContent = 'Get Health Atlas';
+  }
+  var m = /^#([0-9a-f]{20})(?:\.(.*))?$/i.exec(location.hash || '');
+  if (!m) {
+    $('t').hidden = true;
+    $('sub').textContent = 'This link is not complete. Ask your friend to send it again.';
+    $('desk').hidden = true;
+    return;
+  }
+  var code = m[1].toLowerCase(), name = '';
+  try { name = decodeURIComponent(m[2] || ''); } catch (e) { name = ''; }
+  name = name.replace(/[^\p{L}\p{M} '’-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20).trim();
+  $('t').textContent = name ? name + ' invited you to Health Atlas' : 'You’re invited to Health Atlas';
+  if (name) document.title = name + ' invited you to Health Atlas';
+  var o = $('open'); o.href = 'atlashealth://h/' + code; o.hidden = false;
+})();
+</script>
+</body>
+</html>
