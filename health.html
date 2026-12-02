@@ -5,16 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- WHEN THE APP IS IN THE APP STORE: paste its link between the quotes below, nothing else to change. Empty = the button says "Coming soon" and goes nowhere. -->
 <script>var APP_STORE_URL = ""; // Health Atlas: Longevity Labs, for example https://apps.apple.com/app/id0000000000</script>
-<title>Health Atlas: your blood tests against Atlas</title>
-<meta name="description" content="Add your blood test results from a photo, a screenshot or by typing, and see each number against Atlas. Your answers and results stay on your iPhone.">
-<meta name="theme-color" content="#021c24">
-<meta property="og:title" content="Health Atlas">
-<meta property="og:description" content="Your blood tests, head to head with Atlas.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://vsatlas.app/health.html">
-<link rel="icon" href="img/icon-ha.png">
-<link rel="apple-touch-icon" href="img/icon-ha.png">
 <link rel="stylesheet" href="site.css">
+<title>Health Atlas: your blood tests against Atlas</title>
+<meta name="description" content="Add blood test results from a PDF, screenshot, photo or by typing, and see over 100 tests against Atlas, the best number for men and for women. Free for iPhone.">
+<link rel="canonical" href="https://vsatlas.app/health.html">
+<meta name="theme-color" content="#021c24">
+<meta property="og:site_name" content="vs Atlas and Health Atlas">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Health Atlas: your blood tests, head to head with Atlas">
+<meta property="og:description" content="Over 100 tests, read on your iPhone. Free, coming soon to the App Store. General wellness, not medical advice.">
+<meta property="og:url" content="https://vsatlas.app/health.html">
+<meta property="og:image" content="https://vsatlas.app/img/og-health.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Health Atlas: your blood tests, head to head with Atlas">
+<meta name="twitter:description" content="Over 100 tests, read on your iPhone. Free, coming soon to the App Store. General wellness, not medical advice.">
+<meta name="twitter:image" content="https://vsatlas.app/img/og-health.png">
+<link rel="icon" type="image/png" href="img/icon-ha.png">
+<link rel="apple-touch-icon" href="img/icon-ha.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Health Atlas","operatingSystem":"iOS","applicationCategory":"HealthApplication","description":"Add blood test results and see over 100 tests against Atlas, the best number for men and for women. General wellness and education, not medical advice. For adults 18 and over.","url":"https://vsatlas.app/health.html","image":"https://vsatlas.app/img/icon-ha.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body class="ha">
 <header class="hero">
@@ -25,12 +35,13 @@
     </div>
     <div class="hero-in">
       <div>
+        <p class="kicker">Free for iPhone &middot; no ads</p>
         <h1>Your blood tests, head to head with Atlas.</h1>
-        <p class="lead">Add your results from a photo, a screenshot or by typing. See each number against Atlas, the best number for each test, for men or for women.</p>
+        <p class="lead">Add your results as a PDF, screenshot, photo or by typing. See each of over 100 tests against Atlas, the best number for each test, for men and for women.</p>
         <a class="store" data-store aria-disabled="true"><span data-store-t>Coming soon to the App Store</span></a>
-        <p class="small">Health Atlas: Longevity Labs, for iPhone, for adults 18 and over.</p>
+        <p class="small">For iPhone, for adults 18 and over. General wellness, not medical advice.</p>
       </div>
-      <div class="phone-wrap"><div class="phone"><img src="img/ha-results.jpg" width="390" height="844" alt="Health Atlas: you against Atlas, test by test, with an Add results button"></div></div>
+      <div class="phone-wrap"><div class="phone"><img src="img/ha-results.jpg" width="390" height="844" decoding="async" fetchpriority="high" alt="Health Atlas: you against Atlas, test by test, with an Add results button"></div></div>
     </div>
   </div>
 </header>
@@ -96,6 +107,21 @@
   </div>
 </section>
 
+<section class="s alt" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2>Quick answers.</h2>
+    <div class="faq">
+      <details><summary>Is Health Atlas free?</summary><p>Yes. It is free, with no ads, no tracking and no analytics.</p></details>
+      <details><summary>Is there an Android version?</summary><p>Not yet. For now Health Atlas is for iPhone only, for adults 18 and over.</p></details>
+      <details><summary>What can I add, and where is it read?</summary><p>A PDF, a screenshot or a photo of your lab report, or type the numbers yourself. Photos and screenshots are read on your iPhone with Apple's on-device text recognition, and you confirm the numbers. The file itself is not kept or uploaded.</p></details>
+      <details><summary>What leaves my phone?</summary><p>Your answers, your score and your to-dos stay on your phone, and Apple Health is read only and never leaves it. An account is optional. If you make one, it keeps your email and, unless you switch it off, your latest blood results for friends who added you back. See the <a href="privacy.html">privacy policy</a>.</p></details>
+      <details><summary>Is this medical advice?</summary><p>No. Health Atlas is for general wellness and education. It does not diagnose or treat any condition and is not a substitute for your doctor.</p></details>
+      <details><summary>Where do the Atlas numbers come from?</summary><p>Atlas is the best number for each test, for men and for women, taken from published research. <a href="method.html">See how the score works.</a></p></details>
+    </div>
+  </div>
+</section>
+
 <section class="s">
   <div class="wrap">
     <div class="other">
@@ -116,8 +142,8 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="method.html">How the score works</a><a href="delete.html">Delete your account</a></nav>
-      <p style="margin-top:16px">Health Atlas is for adults 18 and over and for general wellness and education. It is not medical advice. Questions: <a href="mailto:healthatlassupport@gmail.com">healthatlassupport@gmail.com</a></p>
+      <nav aria-label="Footer"><a href="./">vs Atlas</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="method.html">How the score works</a><a href="delete.html">Delete your account</a></nav>
+      <p style="margin-top:16px">Health Atlas is for adults 18 and over and for general wellness and education. It is not medical advice. Follow <a href="https://www.instagram.com/vsatlashealth/">Instagram</a> and <a href="https://www.tiktok.com/@vsatlashealth">TikTok</a> @vsatlashealth. Questions: <a href="mailto:healthatlassupport@gmail.com">healthatlassupport@gmail.com</a></p>
     </div>
   </div>
 </footer>
