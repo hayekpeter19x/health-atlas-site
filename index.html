@@ -2,30 +2,133 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>vs Atlas Support</title>
-<style>
-:root { --bg: #f4f5f8; --card: #fff; --ink: #15171c; --muted: #5f6470; --line: #e3e6ec; --accent: #0a6cff; }
-@media (prefers-color-scheme: dark) { :root { --bg: #000; --card: #16181d; --ink: #f3f4f7; --muted: #a2a7b2; --line: #2c3038; --accent: #3d8bff; } }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
-h1 { font-size: 32px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.02em; }
-.sub { color: var(--muted); margin: 0 0 28px; }
-section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; }
-h2 { font-size: 17px; margin: 0 0 4px; }
-p { margin: 0; color: var(--muted); }
-a { color: var(--accent); }
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- WHEN THE APP IS IN THE APP STORE: paste its link between the quotes below, nothing else to change. Empty = the button says "Coming soon" and goes nowhere. -->
+<script>var APP_STORE_URL = ""; // vs Atlas, for example https://apps.apple.com/app/id0000000000</script>
+<title>vs Atlas: one challenge a week, with your friends</title>
+<meta name="description" content="One challenge a week for you and your friends: plank, push-ups, wall sit and more. Film your best try, climb the leaderboard, win a medal.">
+<meta name="theme-color" content="#1b1157">
+<meta property="og:title" content="vs Atlas">
+<meta property="og:description" content="One challenge a week. Beat your friends.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vsatlas.app/">
+<link rel="icon" href="img/icon-vs.png">
+<link rel="apple-touch-icon" href="img/icon-vs.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./"><img src="img/icon-vs.png" width="36" height="36" alt="">vs Atlas</a>
+      <nav class="nav" aria-label="Main"><a href="health.html">Health Atlas</a><a href="support.html">Support</a></nav>
+    </div>
+    <div class="hero-in">
+      <div>
+        <h1>One challenge a week. Beat your friends.</h1>
+        <p class="lead">Everyone gets the same challenge every Monday. Do it when you like, film your best try, and see who is on top.</p>
+        <a class="store" data-store aria-disabled="true"><span data-store-t>Coming soon to the App Store</span></a>
+        <p class="small">iPhone, for adults 18 and over.</p>
+      </div>
+      <div class="phone-wrap"><div class="phone"><img src="img/vs-challenges.jpg" width="390" height="844" alt="The Challenges screen in vs Atlas: tiles for push-ups, pull-ups, dead hang, burpees and plank, each with a 3D figure"></div></div>
+    </div>
+  </div>
+</header>
+
 <main>
-  <h1>vs Atlas Support</h1>
-  <p class="sub">Map your health, see what to fix first, and go head to head with Atlas.</p>
-  <section><h2>Contact</h2><p>Email <a href="mailto:healthatlassupport@gmail.com">healthatlassupport@gmail.com</a>. We usually reply within two days.</p></section>
-  <section><h2>Connecting Apple Health</h2><p>In the app, open the vs Atlas tab, tap Connect watch, then Connect Apple Health, and allow the categories you want to share. Your numbers then update by themselves when you open the app. To stop sharing, open Settings → Health → Data Access &amp; Devices → vs Atlas. For lab results your doctors shared through Health Records, you can also import a Health export file: in the Health app, tap your picture → Export All Health Data → Save to Files, then choose export.zip in vs Atlas.</p></section>
-  <section><h2>Where is my data?</h2><p>Your answers and Apple Health data never leave your iPhone. An account is optional. If you create one, it keeps your email, your username, your challenge records and your Atlas score, and what you choose to share with friends who added you back (your latest blood results, your record videos). You can switch each of those off, and delete the account with everything in it, under You → Your account. The <a href="privacy.html">privacy policy</a> has every detail.</p></section>
-  <section><h2>How the score works</h2><p>The Atlas score, its nine areas and the Atlas benchmark are explained on <a href="method.html">this page</a>.</p></section>
-  <section><h2>Not medical advice</h2><p>vs Atlas is for general wellness and education. Talk to your doctor before changing medicines or starting treatment.</p></section>
+<section class="s" id="challenge">
+  <div class="wrap">
+    <p class="eyebrow">The weekly challenge</p>
+    <h2>Nine challenges. One new one each Monday.</h2>
+    <p>Plank, push-ups, wall sit, burpees and more. Try as often as you like: your best try of the week goes on the board, and next Monday everyone starts fresh.</p>
+    <div class="nine" role="list">
+      <figure role="listitem"><img src="img/plank.webp" width="640" height="640" loading="lazy" alt="A 3D figure holding a plank"><figcaption>Plank</figcaption></figure>
+      <figure role="listitem"><img src="img/pushups.webp" width="640" height="640" loading="lazy" alt="A 3D figure doing a push-up"><figcaption>Push-ups</figcaption></figure>
+      <figure role="listitem"><img src="img/wallsit.webp" width="640" height="640" loading="lazy" alt="A 3D figure in a wall sit"><figcaption>Wall sit</figcaption></figure>
+      <figure role="listitem"><img src="img/burpees.webp" width="640" height="640" loading="lazy" alt="A 3D figure doing a burpee"><figcaption>Burpees</figcaption></figure>
+      <figure role="listitem"><img src="img/pullups.webp" width="640" height="640" loading="lazy" alt="A 3D figure at a pull-up bar"><figcaption>Pull-ups</figcaption></figure>
+      <figure role="listitem"><img src="img/hang.webp" width="640" height="640" loading="lazy" alt="A 3D figure in a dead hang"><figcaption>Dead hang</figcaption></figure>
+      <figure role="listitem"><img src="img/balance.webp" width="640" height="640" loading="lazy" alt="A 3D figure balancing on one leg"><figcaption>One-leg balance</figcaption></figure>
+      <figure role="listitem"><img src="img/kneepush.webp" width="640" height="640" loading="lazy" alt="A 3D figure doing a knee push-up"><figcaption>Knee push-ups</figcaption></figure>
+      <figure role="listitem"><img src="img/sitrise.webp" width="640" height="640" loading="lazy" alt="A 3D figure sitting down and rising"><figcaption>Sit and rise</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="friends">
+  <div class="wrap split">
+    <div class="art"><img src="img/podium.webp" width="900" height="1200" loading="lazy" alt="Three 3D figures on a podium, the winner holding a golden trophy under an aurora sky"></div>
+    <div>
+      <p class="eyebrow">Friends and the podium</p>
+      <h2>Win it in front of people you know.</h2>
+      <p>Find friends by username, or send an invite link. The Leaderboard shows the world and your friends, with a podium for the top three. Win a medal, send a cheer, or challenge a friend head to head.</p>
+      <ul class="ticks">
+        <li>Send a friend a challenge and see who does better</li>
+        <li>Cheer their records with an emote</li>
+        <li>Report or block anyone, any time</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="climb">
+  <div class="wrap split flip">
+    <div class="art"><img src="img/mountain.webp" width="900" height="1600" loading="lazy" alt="A 3D mountain with a winding path to a flag at the summit, under an aurora"></div>
+    <div>
+      <p class="eyebrow">The climb</p>
+      <h2>Every try takes you higher.</h2>
+      <p>Your tries add up to a climb up this season's mountain. Show up week after week, and watch the path to the flag get shorter.</p>
+      <img src="img/faceoff.webp" width="900" height="1200" loading="lazy" alt="Two 3D figures in push-up position, head to head, with a spark between them" style="margin-top:26px;border-radius:24px;max-height:340px;object-fit:cover;width:100%">
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="fair">
+  <div class="wrap">
+    <p class="eyebrow">Fair play</p>
+    <h2>Film it, so it counts.</h2>
+    <p>Anyone can say they did 50. Film your best try so your friends can see it is real.</p>
+    <div class="cards">
+      <div class="card"><h3>Filmed tries win medals</h3><p>Only a filmed try can win a medal in a week's top three. The video carries your name, the challenge and the timer.</p></div>
+      <div class="card"><h3>The camera checks, on your phone</h3><p>For several challenges the camera counts reps or checks your position. That happens on your iPhone: no picture is sent anywhere for it. No sound is recorded.</p></div>
+      <div class="card"><h3>You choose who sees it</h3><p>Your record videos go only to friends who added you back, and you can switch that off. No ads, no tracking.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="other">
+      <div>
+        <img src="img/icon-ha.png" width="72" height="72" alt="">
+        <div>
+          <p class="eyebrow" style="margin-bottom:6px">Also from us</p>
+          <h2>Looking for your blood tests?</h2>
+          <p style="margin:0">They have their own app now: Health Atlas. It signs in with the same account.</p>
+        </div>
+      </div>
+      <a class="btn2" href="health.html">Meet Health Atlas</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="method.html">How the score works</a><a href="delete.html">Delete your account</a></nav>
+      <p style="margin-top:16px">vs Atlas is for adults 18 and over and for general wellness and education. It is not medical advice. Questions: <a href="mailto:healthatlassupport@gmail.com">healthatlassupport@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  if (typeof APP_STORE_URL !== 'string' || !/^https:\/\//.test(APP_STORE_URL)) return;
+  document.querySelectorAll('[data-store]').forEach(function (a) {
+    a.href = APP_STORE_URL; a.removeAttribute('aria-disabled');
+    var t = a.querySelector('[data-store-t]'); if (t) t.textContent = 'Download on the App Store';
+  });
+})();
+</script>
 </body>
 </html>

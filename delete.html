@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete your account: vs Atlas and Health Atlas</title>
+<meta name="description" content="Delete your vs Atlas and Health Atlas account and everything it keeps.">
+<!-- THE WEB FORM IS OFF. Its server function (delete-account on Supabase) was not deployed when this page was prepared, so the form below would only ever answer "Something went wrong". Deploy the function (supabase/functions/delete-account/index.ts), test it with a throwaway account, then change false to true. -->
+<script>var WEB_DELETE_FORM = false;</script>
+<style>
+body.noform #box { display: none; }
+body:not(.noform) #by-email { display: none; }
+:root { --bg: #f4f5f8; --card: #fff; --ink: #15171c; --muted: #5f6470; --line: #e3e6ec; --accent: #0a6cff; --red: #d70015; --field: #f4f5f8; }
+@media (prefers-color-scheme: dark) { :root { --bg: #000; --card: #16181d; --ink: #f3f4f7; --muted: #a2a7b2; --line: #2c3038; --accent: #3d8bff; --red: #ff453a; --field: #0d0e11; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
+h1 { font-size: 32px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.02em; }
+.sub { color: var(--muted); margin: 0 0 28px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; }
+h2 { font-size: 17px; margin: 0 0 4px; }
+p { margin: 0; color: var(--muted); }
+a { color: var(--accent); }
+form { display: grid; gap: 12px; margin-top: 12px; }
+label.f { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+input[type=email], input[type=password], input[type=text] { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--ink); font: inherit; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.code { font-size: 22px; letter-spacing: 6px; }
+label.sure { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); font-size: 15px; }
+label.sure input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--red); }
+button { min-height: 48px; border-radius: 999px; border: 0; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; padding: 0 20px; cursor: pointer; }
+button.go { background: var(--red); color: #fff; }
+button.plain { background: var(--field); color: var(--ink); border: 1px solid var(--line); }
+button:disabled { opacity: .45; cursor: default; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.link { background: none; border: 0; padding: 0; min-height: 44px; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
+.msg { color: var(--red); font-weight: 600; }
+.msg:empty { display: none; }
+.done h2 { font-size: 22px; }
+[hidden] { display: none !important; }
+footer { margin-top: 28px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<script>if (!WEB_DELETE_FORM) document.body.className = "noform";</script>
+<main>
+  <h1>Delete your account</h1>
+  <p class="sub">One account is used by both vs Atlas and Health Atlas. Deleting it deletes it in both, and removes everything it keeps, for good.</p>
+
+  <section id="box" aria-live="polite">
+    <h2 id="box-h">Delete it here</h2>
+    <p id="box-p">Sign in to the account to delete it.</p>
+
+    <form id="pw-form" novalidate>
+      <label class="f">Email<input id="pw-email" type="email" autocomplete="email" autocapitalize="none" required></label>
+      <label class="f">Password<input id="pw-pass" type="password" autocomplete="current-password" required></label>
+      <label class="sure"><input id="pw-sure" type="checkbox"> Delete my account and everything it keeps. This can’t be undone.</label>
+      <p class="msg" id="pw-msg" role="alert"></p>
+      <button class="go" id="pw-go" type="submit" disabled>Delete my account</button>
+      <div class="links"><button class="link" id="to-code" type="button">Forgot your password?</button></div>
+    </form>
+
+    <form id="send-form" novalidate hidden>
+      <label class="f">Email<input id="send-email" type="email" autocomplete="email" autocapitalize="none" required></label>
+      <p class="msg" id="send-msg" role="alert"></p>
+      <button class="plain" id="send-go" type="submit">Email me a reset code</button>
+      <div class="links"><button class="link" id="to-pw" type="button">Use my password</button></div>
+    </form>
+
+    <form id="code-form" novalidate hidden>
+      <label class="f">6-digit code<input id="code-in" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+      <label class="sure"><input id="code-sure" type="checkbox"> Delete my account and everything it keeps. This can’t be undone.</label>
+      <p class="msg" id="code-msg" role="alert"></p>
+      <button class="go" id="code-go" type="submit" disabled>Delete my account</button>
+      <div class="links"><button class="link" id="again" type="button">Send the code again</button><button class="link" id="to-pw2" type="button">Use my password</button></div>
+    </form>
+  </section>
+
+  <section id="by-email"><h2>Without the app</h2><p>Email <a href="mailto:healthatlassupport@gmail.com?subject=Delete%20my%20account">healthatlassupport@gmail.com</a> from the address your account uses, with the subject “Delete my account”, and we will delete it and tell you when it is done. An account made with Apple is deleted in the app on your iPhone.</p></section>
+  <section><h2>In the app</h2><ol style="margin:6px 0 0;padding-left:22px;color:var(--muted)"><li>In vs Atlas or Health Atlas, open You (your picture).</li><li>Tap your email under your name.</li><li>Tap Delete my account, then tap again to confirm. An account made with Apple asks Apple to confirm.</li></ol><p style="margin-top:10px">The account is deleted at once, in both apps. What is on your phone stays until you delete the app, or use You → Delete everything and start over.</p></section>
+  <section><h2>What’s deleted</h2><p>Your email, password, name and username; your challenge records, week results and medals; your friends list and cheers; and what you shared with friends: blood results, your photo and record videos. This includes what Health Atlas shared.</p></section>
+  <section><h2>What stays</h2><p>Your answers, the lab files you imported and your Apple Health or Health Connect data are not kept by the account: they stay on your phone until you delete the app. Challenge links you sent expire after 90 days.</p></section>
+  <footer><a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a> · Questions: <a href="mailto:healthatlassupport@gmail.com">healthatlassupport@gmail.com</a></footer>
+</main>
+<script>
+(function () {
+  var FN = 'https://nmpshfvzyfkrsuwbpgzc.supabase.co/functions/v1/delete-account';
+  var $ = function (id) { return document.getElementById(id); };
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var WORDS = {
+    bad: 'Check the email address.',
+    wrong: 'Wrong email or password.',
+    code: 'That code didn’t work. Check it, or send a new one.',
+    apple: 'This account was made with Apple. Delete it in the vs Atlas app on your iPhone: open You, tap your email, then Delete my account.',
+    busy: 'Too many tries. Wait a few minutes and try again.',
+    net: 'No connection. Try again.',
+    failed: 'Something went wrong. Nothing was deleted. Try again.'
+  };
+  var sentTo = '';
+  function show(which) {
+    ['pw-form', 'send-form', 'code-form'].forEach(function (id) { $(id).hidden = id !== which; });
+    ['pw-msg', 'send-msg', 'code-msg'].forEach(function (id) { $(id).textContent = ''; });
+    $('box-p').textContent = which === 'pw-form' ? 'Sign in to the account to delete it.'
+      : which === 'send-form' ? 'We’ll email you a 6-digit reset code. Use it here.'
+      : 'Enter the code we sent to ' + sentTo + '. Not there? Check Junk or Spam.';
+    var first = $(which).querySelector('input'); if (first) first.focus();
+  }
+  function post(body) {
+    return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; j.ok = r.ok; return j; }); },
+        function () { return { ok: false, error: 'net' }; });
+  }
+  function done() {
+    var box = $('box'); box.className = 'done'; box.replaceChildren();
+    var h = document.createElement('h2'); h.textContent = 'Your account is deleted.';
+    var p = document.createElement('p'); p.textContent = 'Everything it kept is gone. Health data on your phone stays there until you delete the app.';
+    box.append(h, p); h.tabIndex = -1; h.focus();
+  }
+  function busy(btn, on, text) { btn.disabled = on; if (text) btn.textContent = text; }
+  // the delete button waits for the tick
+  [['pw-sure', 'pw-go'], ['code-sure', 'code-go']].forEach(function (x) { $(x[0]).addEventListener('change', function () { $(x[1]).disabled = !$(x[0]).checked; }); });
+
+  $('pw-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('pw-email').value.trim(), pass = $('pw-pass').value;
+    if (!EMAIL.test(email)) { $('pw-msg').textContent = WORDS.bad; return; }
+    if (!pass) { $('pw-msg').textContent = 'Enter your password.'; return; }
+    if (!$('pw-sure').checked) return;
+    busy($('pw-go'), true, 'Deleting…'); $('pw-msg').textContent = '';
+    post({ email: email, password: pass }).then(function (r) {
+      if (r.ok && r.deleted) return done();
+      busy($('pw-go'), false, 'Delete my account'); $('pw-msg').textContent = WORDS[r.error] || WORDS.failed;
+    });
+  });
+  $('to-code').addEventListener('click', function () { $('send-email').value = $('pw-email').value.trim(); show('send-form'); });
+  $('to-pw').addEventListener('click', function () { show('pw-form'); });
+  $('to-pw2').addEventListener('click', function () { show('pw-form'); });
+  function send(btn, msg) {
+    var email = (sentTo || $('send-email').value).trim();
+    if (!EMAIL.test(email)) { $(msg).textContent = WORDS.bad; return; }
+    busy(btn, true);
+    post({ email: email, send: true }).then(function (r) {
+      busy(btn, false);
+      if (!r.ok) { $(msg).textContent = WORDS[r.error] || WORDS.failed; return; }
+      var again = msg === 'code-msg'; sentTo = email; show('code-form');
+      if (again) $('box-p').textContent = 'Sent again to ' + sentTo + '. Not there? Check Junk or Spam.';
+    });
+  }
+  $('send-form').addEventListener('submit', function (e) { e.preventDefault(); sentTo = ''; send($('send-go'), 'send-msg'); });
+  $('again').addEventListener('click', function () { send($('again'), 'code-msg'); });
+  $('code-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = $('code-in').value.replace(/\D/g, '');
+    if (code.length !== 6) { $('code-msg').textContent = 'Enter the 6 digits from the email.'; return; }
+    if (!$('code-sure').checked) return;
+    busy($('code-go'), true, 'Deleting…'); $('code-msg').textContent = '';
+    post({ email: sentTo, code: code }).then(function (r) {
+      if (r.ok && r.deleted) return done();
+      busy($('code-go'), false, 'Delete my account'); $('code-msg').textContent = WORDS[r.error] || WORDS.failed;
+    });
+  });
+})();
+</script>
+</body>
+</html>
